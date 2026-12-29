@@ -1,0 +1,41 @@
+name: Install test
+
+# Installs the cask on a Mac that has neither HerdOfMacs nor dotsecenv, as the README says.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # A push tests the published tap, exactly as a user gets it.
+      - name: Tap this commit
+        if: github.event_name == 'pull_request'
+        run: brew tap herdofmacs/tap "$GITHUB_WORKSPACE"
+      - name: Install as the README says
+        run: |
+          brew tap dotsecenv/tap
+          brew trust --cask herdofmacs/tap/herdofmacs dotsecenv/tap/dotsecenv
+          brew install --cask herdofmacs/tap/herdofmacs
+      - name: Check the app, both command names and dotsecenv
+        run: |
+          app=/Applications/HerdOfMacs.app
+          version="$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")"
+          grep -q "version \"$version\"" Casks/herdofmacs.rb
+          spctl --assess --type execute --verbose=2 "$app"
+          herd help
+          herdofmacs help > /dev/null
+          herd status
+          dotsecenv version
+      - name: Uninstall
+        run: |
+          brew uninstall --cask herdofmacs/tap/herdofmacs
+          test ! -e /Applications/HerdOfMacs.app
