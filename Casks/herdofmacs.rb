@@ -8,6 +8,7 @@ cask "herdofmacs" do
   homepage "https://github.com/herdofmacs/herdofmacs"
 
   depends_on arch: :arm64
+  depends_on cask: "dotsecenv/tap/dotsecenv"
   depends_on macos: :ventura
 
   app "HerdOfMacs.app"
