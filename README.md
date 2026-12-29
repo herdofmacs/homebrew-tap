@@ -11,14 +11,15 @@ phone. This tap installs the signed and notarized app and its `herd` command.
 You need an Apple Silicon Mac with macOS 13 or later.
 
 ```bash
+brew tap dotsecenv/tap
 brew trust --cask herdofmacs/tap/herdofmacs dotsecenv/tap/dotsecenv
 brew install --cask herdofmacs/tap/herdofmacs
 herd status
 ```
 
-Homebrew loads a cask from a third-party tap only after you trust it. The second cask is
-[dotsecenv](https://dotsecenv.com), which `herd` uses to read its Telegram secrets from an
-encrypted vault. Homebrew installs it for you.
+The first line and the second cask are for [dotsecenv](https://dotsecenv.com), which `herd` uses to read its
+Telegram secrets from an encrypted vault. Homebrew installs it with HerdOfMacs, but only
+from a tap that you added, and loads a third-party cask only after you trust it.
 
 `herd status` works at once. To start the background jobs, the menu bar app and the
 Telegram bot, continue with step 3 of the
@@ -52,6 +53,7 @@ Check them first: a GnuPG folder or vault that you keep there goes too.
 
 | Message | Fix |
 |---|---|
+| `This command requires the tap dotsecenv/tap` | Run the `brew tap` line above |
 | `Refusing to load cask dotsecenv/tap/dotsecenv from untrusted tap` | Run the `brew trust` line above |
 | `Refusing to load cask herdofmacs/tap/herdofmacs from untrusted tap` | Run the `brew trust` line above |
 

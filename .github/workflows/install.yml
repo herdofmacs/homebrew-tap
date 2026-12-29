@@ -16,10 +16,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+      # A push tests the published tap, exactly as a user gets it.
       - name: Tap this commit
+        if: github.event_name == 'pull_request'
         run: brew tap herdofmacs/tap "$GITHUB_WORKSPACE"
       - name: Install as the README says
         run: |
+          brew tap dotsecenv/tap
           brew trust --cask herdofmacs/tap/herdofmacs dotsecenv/tap/dotsecenv
           brew install --cask herdofmacs/tap/herdofmacs
       - name: Check the app, both command names and dotsecenv
