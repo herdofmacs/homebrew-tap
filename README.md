@@ -17,9 +17,10 @@ brew install --cask herdofmacs/tap/herdofmacs
 herd status
 ```
 
-The first line and the second cask are for [dotsecenv](https://dotsecenv.com), which `herd` uses to read its
-Telegram secrets from an encrypted vault. Homebrew installs it with HerdOfMacs, but only
-from a tap that you added, and loads a third-party cask only after you trust it.
+The first line and the second cask are for [dotsecenv](https://dotsecenv.com), which `herd`
+uses to read its Telegram secrets from an encrypted vault. Homebrew installs it with
+HerdOfMacs, but only from a tap that you added, and loads a third-party cask only after
+you trust it.
 
 `herd status` works at once. To start the background jobs, the menu bar app and the
 Telegram bot, continue with step 3 of the
