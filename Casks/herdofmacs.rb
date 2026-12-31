@@ -1,6 +1,6 @@
 cask "herdofmacs" do
-  version "0.9.0"
-  sha256 "1a5251ca09c2c5cfe354304899d08d8735a153c2f4d19619d7b6db058a18989a"
+  version "0.10.0"
+  sha256 "03be0f04f9faa3d93903be23e3859d0919c88562f128c741180f9255c5285c5e"
 
   url "https://github.com/herdofmacs/herdofmacs/releases/download/v#{version}/HerdOfMacs-#{version}.zip"
   name "HerdOfMacs"
@@ -14,9 +14,14 @@ cask "herdofmacs" do
   app "HerdOfMacs.app"
   binary "#{appdir}/HerdOfMacs.app/Contents/Helpers/herd"
   binary "#{appdir}/HerdOfMacs.app/Contents/Helpers/herd", target: "herdofmacs"
+  bash_completion "#{appdir}/HerdOfMacs.app/Contents/Resources/completions/herd.bash"
+  zsh_completion "#{appdir}/HerdOfMacs.app/Contents/Resources/completions/_herd"
+  fish_completion "#{appdir}/HerdOfMacs.app/Contents/Resources/completions/herd.fish"
+  # fish loads completions by the program's name.
+  fish_completion "#{appdir}/HerdOfMacs.app/Contents/Resources/completions/herd.fish", target: "herdofmacs.fish"
 
   # The launchd jobs are listed only here: `uninstall launchctl:` also runs on every
-  # upgrade, and would stop the update job that is running the upgrade.
+  # `brew upgrade`, and would stop the update job that is running it.
   zap launchctl: [
         "com.herdofmacs.bot",
         "com.herdofmacs.compact",
