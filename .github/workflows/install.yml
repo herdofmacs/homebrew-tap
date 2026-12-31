@@ -33,7 +33,7 @@ jobs:
           spctl --assess --type execute --verbose=2 "$app"
           herd help
           herdofmacs help > /dev/null
-          herd status
+          herd read status || herd status # up to 0.9.0
           dotsecenv version
       - name: Uninstall
         run: |
