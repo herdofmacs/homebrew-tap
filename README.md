@@ -14,7 +14,7 @@ You need an Apple Silicon Mac with macOS 13 or later.
 brew tap dotsecenv/tap
 brew trust --cask herdofmacs/tap/herdofmacs dotsecenv/tap/dotsecenv
 brew install --cask herdofmacs/tap/herdofmacs
-herd status
+herd read status
 ```
 
 The first line and the second cask are for [dotsecenv](https://dotsecenv.com), which `herd`
@@ -22,7 +22,7 @@ uses to read its Telegram secrets from an encrypted vault. Homebrew installs it 
 HerdOfMacs, but only from a tap that you added, and loads a third-party cask only after
 you trust it.
 
-`herd status` works at once. To start the background jobs, the menu bar app and the
+`herd read status` works at once. To start the background jobs, the menu bar app and the
 Telegram bot, continue with step 3 of the
 [quickstart](https://github.com/herdofmacs/herdofmacs#quickstart).
 
@@ -34,8 +34,8 @@ If another tool on your Mac is called `herd`, use `herdofmacs`: it is the same p
 brew upgrade --cask herdofmacs/tap/herdofmacs
 ```
 
-The weekly `herd update` job also does this, once you give HerdOfMacs the App Management
-permission. `herd permissions` checks it and opens the right page in System Settings.
+The weekly `herd run update` job also does this, once you give HerdOfMacs the App Management
+permission. `herd check permissions` checks it and opens the right page in System Settings.
 
 ## Uninstall
 
