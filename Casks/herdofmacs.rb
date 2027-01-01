@@ -1,6 +1,6 @@
 cask "herdofmacs" do
-  version "0.12.0"
-  sha256 "bcd1d61d92d425f38b035176d66e4a0e3df1040a1d65147db6f783aafa14a57e"
+  version "0.13.0"
+  sha256 "bf1441b1435c28e38c91473190be12ed80f0abc34ca835e8bb265cd110571409"
 
   url "https://github.com/herdofmacs/herdofmacs/releases/download/v#{version}/HerdOfMacs-#{version}.zip"
   name "HerdOfMacs"
